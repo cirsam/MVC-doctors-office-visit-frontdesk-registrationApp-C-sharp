@@ -1,0 +1,185 @@
+﻿@model IEnumerable<registrationApp.Data.VisitInformation>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientFirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientLastName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientAddressLine1)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientAddressLine2)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientPhoneNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientEmailAddress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.systolicheartbeat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.diastolicheartbeat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.patientPulse)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.patientBodyTemperature)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.patientheight)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.patientBMI)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.patientweight)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InsuranceProviderName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.InsuranceProviderId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientInsuranceIdNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PatientInsurancegroupIdNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VisitTypeId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VisitDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NextvisitDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VisitNotes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.visitsammarry)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Medicationslist)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MedicationslistCnges)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientFirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientLastName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientAddressLine1)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientAddressLine2)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientPhoneNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientEmailAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.systolicheartbeat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.diastolicheartbeat)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.patientPulse)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.patientBodyTemperature)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.patientheight)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.patientBMI)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.patientweight)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.InsuranceProviderName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.InsuranceProviderId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientInsuranceIdNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PatientInsurancegroupIdNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VisitTypeId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VisitDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NextvisitDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VisitNotes)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.visitsammarry)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Medicationslist)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MedicationslistCnges)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.VisitInformationId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.VisitInformationId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.VisitInformationId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

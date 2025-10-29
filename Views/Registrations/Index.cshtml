@@ -1,0 +1,139 @@
+﻿@model IEnumerable<registrationApp.Data.Registration>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SelectedRegistrationTypeId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VisitTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NextVisitDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmailAddress)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhoneNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Notes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.emailconcernt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Phoneconcernt)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Privacyconcernt)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SelectedRegistrationTypeId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VisitTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NextVisitDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FirstName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EmailAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PhoneNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Notes)
+            </td>
+                @{
+                    if (item.emailconcernt == 1)
+                    {
+
+
+                        <td> yes</td>
+
+                    }
+                    else
+                    {
+
+                        <td> no</td>
+
+                    }
+                }
+                @{
+                    if (item.Phoneconcernt == 1)
+                    {
+
+
+                        <td> yes</td>
+
+                    }
+                    else
+                    {
+
+                        <td> no</td>
+
+                    }
+                }
+            
+                    @{
+                        if(item.Privacyconcernt==1){
+
+                            
+                            <td> yes</td>
+                            
+                            } else{
+
+                        <td> no</td>
+
+                    }
+                        }
+                        
+                    }
+
+            
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.RregistratonIds">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.RregistratonIds">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.RregistratonIds">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

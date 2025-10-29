@@ -1,0 +1,158 @@
+﻿@model registrationApp.Data.Registration
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+        document.getElementById('yourFormId').addEventListener('submit', function(event) {
+
+                 const myInput= document.getElementById("SelectedRegistrationTypeId");
+
+                        if(myInput.value==0){
+
+
+                                 alert("select a registrationtype");
+                            event.preventDefault();
+                        }else{
+
+
+
+                          const firstName= document.getElementById("FirstName").value;
+                          console.log("firstname=",firstName);
+                      const lastName= document.getElementById("LastName").value;
+                          console.log("lastname=",lastName);
+                                      const EmailAddress= document.getElementById("EmailAddress").value;
+                                          console.log("emmailaddress=",EmailAddress);
+                              const PhoneNumber= document.getElementById("PhoneNumber").value;
+                                  console.log("Phone=",firstName);
+                                              if(firstName===""){
+                                  alert("firstName field is required");
+                                  event.preventDefault();
+                              }
+                            
+                                  if(firstName!=="" && lastName===""){
+                                  alert("lastName field is required");
+                                  event.preventDefault();
+                              }
+                                    if(firstName!=="" && lastName!=="" && EmailAddress===""){
+                                  alert("EmailAddress field is required");
+                                  event.preventDefault();
+                              }
+                                          if(firstName!=="" && lastName!=="" && EmailAddress!==""&& PhoneNumber===""){
+                                      alert("PhoneNumber field is required");
+                                  event.preventDefault();
+                              }
+                              
+                              }
+                       
+    });
+        });
+
+
+    function test(valuein){
+       
+        const myInput= document.getElementById("SelectedRegistrationTypeId").defaultValue=valuein;
+}
+</script>
+
+<h4>Registration</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" id="yourFormId">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="UserId" class="control-label"></label>
+                <input asp-for="UserId" class="form-control" />
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SelectedRegistrationTypeId" class="control-label"></label>
+                <input asp-for="SelectedRegistrationTypeId" class="form-control" />
+                <span asp-validation-for="SelectedRegistrationTypeId" class="text-danger"></span>
+            </div>
+            @Html.DropDownListFor(Model => Model.RegistrationistrationTypes, new SelectList(Model.RegistrationsListItemModel, "RegistrationsListItemId", "displayText"), "select a registrationtype", new { @class = "form-control", id = "myDropdown", onchange = "test( this.value )" })
+
+           
+            <div class="form-group">
+                <label asp-for="VisitTime" class="control-label"></label>
+                <input asp-for="VisitTime" class="form-control" />
+                <span asp-validation-for="VisitTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NextVisitDate" class="control-label"></label>
+                <input asp-for="NextVisitDate" class="form-control" />
+                <span asp-validation-for="NextVisitDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FirstName" class="control-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LastName" class="control-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmailAddress" class="control-label"></label>
+                <input asp-for="EmailAddress" class="form-control" />
+                <span asp-validation-for="EmailAddress" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PhoneNumber" class="control-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Notes" class="control-label"></label>
+                <input asp-for="Notes" class="form-control" />
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+           
+            <div class="form-group">"emailconcernt"</div>
+            @foreach (var item in Model.RegistrationsListOptionsModel)
+            {
+                <lable>@item.displayText</lable>
+                <div>
+                    @Html.RadioButtonFor(Model => Model.emailconcernt, item.RegistrationsListItemsOptionsId, new { id = "radio-" + item.displayText })
+                </div>
+                
+            }
+            <div class="form-group">"Phoneconcernt"</div>
+            @foreach (var item in Model.RegistrationsListOptionsModel)
+            {
+                <lable>@item.displayText</lable>
+                <div>
+                    @Html.RadioButtonFor(Model => Model.Phoneconcernt, item.RegistrationsListItemsOptionsId, new { id = "radio-" + item.displayText })
+                </div>
+                
+            }
+            <div class="form-group">"Privacyconcernt"</div>
+            @foreach (var item in Model.RegistrationsListOptionsModel)
+            {
+                <lable>@item.displayText</lable>
+                <div>
+                    @Html.RadioButtonFor(Model => Model.Privacyconcernt, item.RegistrationsListItemsOptionsId, new { id = "radio-" + item.displayText })
+                </div>
+                
+            }
+
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,158 @@
+﻿@model registrationApp.Data.VisitInformation
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>VisitInformation</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="UserId" class="control-label"></label>
+                <input asp-for="UserId" class="form-control" value="@ViewBag.userid" />
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatientId" class="control-label"></label>
+                <input asp-for="PatientId" class="form-control" />
+                <span asp-validation-for="PatientId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatientFirstName" class="control-label"></label>
+                <input asp-for="PatientFirstName" class="form-control" />
+                <span asp-validation-for="PatientFirstName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatientLastName" class="control-label"></label>
+                <input asp-for="PatientLastName" class="form-control" />
+                <span asp-validation-for="PatientLastName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatientAddressLine1" class="control-label"></label>
+                <input asp-for="PatientAddressLine1" class="form-control" />
+                <span asp-validation-for="PatientAddressLine1" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatientAddressLine2" class="control-label"></label>
+                <input asp-for="PatientAddressLine2" class="form-control" />
+                <span asp-validation-for="PatientAddressLine2" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatientPhoneNumber" class="control-label"></label>
+                <input asp-for="PatientPhoneNumber" class="form-control" />
+                <span asp-validation-for="PatientPhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatientEmailAddress" class="control-label"></label>
+                <input asp-for="PatientEmailAddress" class="form-control" />
+                <span asp-validation-for="PatientEmailAddress" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="systolicheartbeat" class="control-label"></label>
+                <input asp-for="systolicheartbeat" class="form-control" />
+                <span asp-validation-for="systolicheartbeat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="diastolicheartbeat" class="control-label"></label>
+                <input asp-for="diastolicheartbeat" class="form-control" />
+                <span asp-validation-for="diastolicheartbeat" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="patientPulse" class="control-label"></label>
+                <input asp-for="patientPulse" class="form-control" />
+                <span asp-validation-for="patientPulse" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="patientBodyTemperature" class="control-label"></label>
+                <input asp-for="patientBodyTemperature" class="form-control" />
+                <span asp-validation-for="patientBodyTemperature" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="patientheight" class="control-label"></label>
+                <input asp-for="patientheight" class="form-control" />
+                <span asp-validation-for="patientheight" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="patientBMI" class="control-label"></label>
+                <input asp-for="patientBMI" class="form-control" />
+                <span asp-validation-for="patientBMI" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="patientweight" class="control-label"></label>
+                <input asp-for="patientweight" class="form-control" />
+                <span asp-validation-for="patientweight" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="InsuranceProviderName" class="control-label"></label>
+                <input asp-for="InsuranceProviderName" class="form-control" />
+                <span asp-validation-for="InsuranceProviderName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="InsuranceProviderId" class="control-label"></label>
+                <input asp-for="InsuranceProviderId" class="form-control" />
+                <span asp-validation-for="InsuranceProviderId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatientInsuranceIdNumber" class="control-label"></label>
+                <input asp-for="PatientInsuranceIdNumber" class="form-control" />
+                <span asp-validation-for="PatientInsuranceIdNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatientInsurancegroupIdNumber" class="control-label"></label>
+                <input asp-for="PatientInsurancegroupIdNumber" class="form-control" />
+                <span asp-validation-for="PatientInsurancegroupIdNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VisitTypeId" class="control-label"></label>
+                <input asp-for="VisitTypeId" class="form-control" />
+                <span asp-validation-for="VisitTypeId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VisitDate" class="control-label"></label>
+                <input asp-for="VisitDate" class="form-control" />
+                <span asp-validation-for="VisitDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NextvisitDate" class="control-label"></label>
+                <input asp-for="NextvisitDate" class="form-control" />
+                <span asp-validation-for="NextvisitDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="VisitNotes" class="control-label"></label>
+                <input asp-for="VisitNotes" class="form-control" />
+                <span asp-validation-for="VisitNotes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="visitsammarry" class="control-label"></label>
+                <input asp-for="visitsammarry" class="form-control" />
+                <span asp-validation-for="visitsammarry" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Medicationslist" class="control-label"></label>
+                <input asp-for="Medicationslist" class="form-control" />
+                <span asp-validation-for="Medicationslist" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MedicationslistCnges" class="control-label"></label>
+                <input asp-for="MedicationslistCnges" class="form-control" />
+                <span asp-validation-for="MedicationslistCnges" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

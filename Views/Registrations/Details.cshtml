@@ -1,0 +1,183 @@
+﻿@model registrationApp.Data.Registration
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Registration</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.UserId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.UserId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.SelectedRegistrationTypeId)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SelectedRegistrationTypeId)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.VisitTime)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.VisitTime)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.NextVisitDate)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NextVisitDate)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FirstName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FirstName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.LastName)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.LastName)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.EmailAddress)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.EmailAddress)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.PhoneNumber)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.PhoneNumber)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Notes)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Notes)
+        </dd>
+
+
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.emailconcernt)
+        </dt>
+
+
+        
+        @{
+            if (Model.emailconcernt == 1)
+            {
+
+                <dd class="col-sm-10">
+                    yes
+                </dd>
+
+            }
+            else
+            {
+
+                <dd class="col-sm-10">
+                   no
+                </dd>
+
+            }
+        }
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Phoneconcernt)
+        </dt>
+        @{
+            if (Model.Phoneconcernt == 1)
+            {
+
+
+                <dd class="col-sm-10">
+                    yes
+                </dd>
+
+            }
+            else
+            {
+
+                <dd class="col-sm-10">
+                    no
+                </dd>
+
+            }
+        }
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Phoneconcernt)
+        </dt>
+        @{
+            if (Model.Phoneconcernt == 1)
+            {
+
+
+                <dd class="col-sm-10">
+                    yes
+                </dd>
+
+            }
+            else
+            {
+                <dd class="col-sm-10">
+                    no
+                </dd>
+
+            }
+        }
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Privacyconcernt)
+        </dt>
+           @{
+                        if(Model.Privacyconcernt==1){
+
+
+                <dd class="col-sm-10">
+                    yes
+                </dd>
+                            
+                            } else{
+
+                <dd class="col-sm-10">
+                    no
+                </dd>
+
+                    }
+                        }
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Privacyconcernt)
+        </dt>
+        @{
+            if (Model.Privacyconcernt == 1)
+            {
+
+
+                <dd class="col-sm-10">
+                    yes
+                </dd>
+
+            }
+            else
+            {
+
+                <dd class="col-sm-10">
+                    no
+                </dd>
+
+            }
+        }
+    </dl>
+
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.RregistratonIds">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
